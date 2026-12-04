@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Team Description Paper page of the SPQR Team for RoboCup@Home 2027: the semantic robotic stack on TIAGo and Booster T2." />
+  <title>SPQR Team @Home | RoboCup@Home 2027 | LabRoCoCo</title>
+  <link rel="icon" href="./favicon.ico" type="image/x-icon" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./static/css/site.css?v=20261122j" />
+  
+  <link rel="stylesheet" href="./static/css/tailwind.css" />
+  <link rel="stylesheet" href="./spqr.css" />
+  <script>
+    (() => {
+      let t = null;
+      try { t = localStorage.getItem("spqr-theme"); } catch (e) {}
+      if (t !== "dark" && t !== "light") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+</head>
+<body class="bg-white text-ink antialiased">
+
+  <header class="site-header inset-x-0 top-0" id="site-header">
+    <div class="site-header-bar">
+      <div class="site-header-inner">
+        <a href="#top" class="site-brand spqr-brand">
+          <img src="./logo/icon.svg" width="32" height="32" alt="" />
+          <span><span class="site-brand-name">SPQR@Home</span>
+          <span class="site-brand-sub">RoboCup@Home 2027, Team Description</span></span>
+        </a>
+
+        <nav class="site-nav" id="site-nav" aria-label="Page">
+          <a href="#team">Team</a>
+          <a href="#capabilities">Capabilities</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#publications">Publications</a>
+          <a href="https://labrococo.diag.uniroma1.it/" class="spqr-nav-back">&larr; RoCoCo Lab</a>
+        </nav>
+
+        <div class="site-header-end">
+          <div class="spqr-lang" role="group" aria-label="Page language"><button type="button" data-pagelang="en" aria-pressed="true" title="English">EN</button><button type="button" data-pagelang="it" aria-pressed="false" title="Italiano">IT</button></div>
+          <button type="button" class="spqr-theme" id="spqr-theme" aria-label="Dark mode" aria-pressed="false"><svg class="spqr-ico-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg><svg class="spqr-ico-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></button>
+          <button
+            type="button"
+            class="site-nav-toggle"
+            id="site-nav-toggle"
+            aria-controls="site-nav"
+            aria-expanded="false"
+            aria-label="Open menu"
+          >
+            <span class="site-nav-toggle-bars" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <script>
+      (() => {
+        const b = document.getElementById("spqr-theme"), h = document.documentElement;
+        const sync = () => b.setAttribute("aria-pressed", h.dataset.theme === "dark");
+        sync();
+        b.addEventListener("click", () => {
+          h.dataset.theme = h.dataset.theme === "dark" ? "light" : "dark";
+          try { localStorage.setItem("spqr-theme", h.dataset.theme); } catch (e) {}
+          sync();
+        });
+      })();
+    </script>
+  </header>
+
+  
+<main class="site-main">
+  <div class="spqr-title" id="top">
+    <h1><span>SPQR Team</span> <span class="spqr-title-at">@Home</span></h1>
+    <div class="spqr-title-sub">
+      <svg viewBox="0 0 48 20" aria-hidden="true"><path d="M2 10H44" stroke="currentColor" stroke-width="1"/><g fill="currentColor"><ellipse cx="38" cy="6.5" rx="4" ry="1.6" transform="rotate(25 38 6.5)"/><ellipse cx="38" cy="13.5" rx="4" ry="1.6" transform="rotate(-25 38 13.5)"/><ellipse cx="29" cy="6.5" rx="4" ry="1.6" transform="rotate(25 29 6.5)"/><ellipse cx="29" cy="13.5" rx="4" ry="1.6" transform="rotate(-25 29 13.5)"/><ellipse cx="20" cy="7" rx="3.4" ry="1.4" transform="rotate(25 20 7)"/><ellipse cx="20" cy="13" rx="3.4" ry="1.4" transform="rotate(-25 20 13)"/><ellipse cx="45" cy="10" rx="2.6" ry="1.3"/></g></svg>
+      <p>RoboCup@Home 2027</p>
+      <svg viewBox="0 0 48 20" aria-hidden="true"><path d="M2 10H44" stroke="currentColor" stroke-width="1"/><g fill="currentColor"><ellipse cx="38" cy="6.5" rx="4" ry="1.6" transform="rotate(25 38 6.5)"/><ellipse cx="38" cy="13.5" rx="4" ry="1.6" transform="rotate(-25 38 13.5)"/><ellipse cx="29" cy="6.5" rx="4" ry="1.6" transform="rotate(25 29 6.5)"/><ellipse cx="29" cy="13.5" rx="4" ry="1.6" transform="rotate(-25 29 13.5)"/><ellipse cx="20" cy="7" rx="3.4" ry="1.4" transform="rotate(25 20 7)"/><ellipse cx="20" cy="13" rx="3.4" ry="1.4" transform="rotate(-25 20 13)"/><ellipse cx="45" cy="10" rx="2.6" ry="1.3"/></g></svg>
+    </div>
+  </div>
+  <div class="spqr-banner" id="spqr-logo-slot">
+    <video id="spqr-domus" autoplay muted loop playsinline preload="auto" width="1680" height="600" poster="./logo/poster-la.png" aria-label="SPQR@Home animated logo: in a Roman house the Booster T2 welcomes a guest at the door and makes her a coffee, TIAGo cooks dinner, the robots exchange the task over wifi and the T2 serves a gluten-free dish">
+      <source src="./logo/domus-la.webm" type="video/webm" />
+      <source src="./logo/domus-la.mp4" type="video/mp4" />
+      <img src="./logo/domus.gif" width="1040" height="371" alt="SPQR@Home animated logo: in a Roman house the Booster T2 welcomes a guest at the door and makes her a coffee, TIAGo cooks dinner, the robots exchange the task over wifi and the T2 serves a gluten-free dish" />
+    </video>
+    <div class="spqr-lang spqr-vlang" role="group" aria-label="Language of the speech bubbles in the video"><button type="button" data-lang="la" aria-pressed="true" title="Latina">LA</button><button type="button" data-lang="it" aria-pressed="false" title="Italiano">IT</button><button type="button" data-lang="en" aria-pressed="false" title="English">EN</button></div>
+    <script>
+      (() => {
+        const v = document.getElementById("spqr-domus"), L = "./logo";
+        const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        // ponytail: reduced motion shows the poster only; no play button
+        if (still) { v.removeAttribute("autoplay"); v.pause(); v.load(); }
+        const set = (lang) => {
+          const t = v.currentTime;
+          v.poster = `${L}/poster-${lang}.png`;
+          const [w, m] = v.querySelectorAll("source");
+          w.src = `${L}/domus-${lang}.webm`; m.src = `${L}/domus-${lang}.mp4`;
+          v.load();
+          if (!still) v.addEventListener("loadedmetadata", () => { v.currentTime = t; v.play().catch(() => {}); }, { once: true });
+          document.querySelectorAll(".spqr-vlang button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+          try { localStorage.setItem("spqr-lang", lang); } catch (e) {}
+        };
+        document.querySelectorAll(".spqr-vlang button").forEach((b) => b.addEventListener("click", () => set(b.dataset.lang)));
+        let saved = null;
+        try { saved = localStorage.getItem("spqr-lang"); } catch (e) {}
+        if (saved === "it" || saved === "en") set(saved);
+      })();
+    </script>
+  </div>
+  <a class="spqr-scroll" href="#team" aria-label="Scroll to the team"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M5 8l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <!-- Intro: the TDP page -->
+  <section id="spqr-athome" class="highlights py-14 lg:py-16">
+    <div class="mx-auto max-w-content px-4 lg:px-8">
+
+
+        <div id="team" class="spqr-team-block">
+          <h2 class="section-title">Team</h2>
+          <h3 class="mb-4 text-sm font-bold uppercase tracking-wide text-stone-500">Members</h3>
+          <div class="faculty-track about-lab-track">
+            <article class="faculty-card"><div class="faculty-card-photo"><img src="./team/guarino.jpg" alt="Vincenzo Guarino" width="468" height="700" loading="lazy" /></div><div class="faculty-card-body"><p class="faculty-card-role">Behaviors/Robotics</p><h3 class="faculty-card-name">Vincenzo Guarino</h3><p class="spqr-occ">Ph.D. Student</p></div></article>
+            <article class="faculty-card"><div class="faculty-card-photo"><img src="./team/ferraina.jpg" alt="Sara Micol Ferraina" width="468" height="700" loading="lazy" /></div><div class="faculty-card-body"><p class="faculty-card-role">Semantic Mapping</p><h3 class="faculty-card-name">Sara Micol Ferraina</h3><p class="spqr-occ" data-it="Dottoranda">Ph.D. Student</p></div></article>
+            <article class="faculty-card"><div class="faculty-card-photo"><img src="./team/iannarelli.jpg" alt="Sara Iannarelli" width="468" height="700" loading="lazy" /></div><div class="faculty-card-body"><p class="faculty-card-role">Semantic Mapping</p><h3 class="faculty-card-name">Sara Iannarelli</h3><p class="spqr-occ" data-it="Dottoranda">Ph.D. Student</p></div></article>
+            <article class="faculty-card"><div class="faculty-card-photo"><img src="./team/saladino.jpg" alt="Alessio Saladino" width="468" height="700" loading="lazy" /></div><div class="faculty-card-body"><p class="faculty-card-role">HRI</p><h3 class="faculty-card-name">Alessio Saladino</h3><p class="spqr-occ">Ph.D. Student</p></div></article>
+            <article class="faculty-card"><div class="faculty-card-photo"><img src="./team/marcelo.jpg" alt="John Alex Marcelo" width="468" height="700" loading="lazy" /></div><div class="faculty-card-body"><p class="faculty-card-role">Robotics/Handling</p><h3 class="faculty-card-name">John Alex Marcelo</h3><p class="spqr-occ">Researcher</p></div></article>
+          </div>
+          <h3 class="mb-4 mt-10 text-sm font-bold uppercase tracking-wide text-stone-500">Senior members</h3>
+          <div class="faculty-track about-lab-track">
+            <article class="faculty-card spqr-lead"><div class="faculty-card-photo"><img src="./team/brienza.jpg" alt="Michele Brienza" width="468" height="700" loading="lazy" /></div><div class="faculty-card-body"><p class="faculty-card-role">Team Leader, Robotics/Handling</p><h3 class="faculty-card-name">Michele Brienza</h3><p class="spqr-occ">Ph.D. Student</p></div></article>
+            <article class="faculty-card"><div class="faculty-card-photo"><img src="./team/musumeci.jpg" alt="Emanuele Musumeci" width="468" height="700" loading="lazy" /></div><div class="faculty-card-body"><p class="faculty-card-role">Behaviors/Robotics</p><h3 class="faculty-card-name">Emanuele Musumeci</h3><p class="spqr-occ">Ph.D. Student</p></div></article>
+          </div>
+          <h3 class="mb-4 mt-10 text-sm font-bold uppercase tracking-wide text-stone-500">Advisors</h3>
+          <div class="faculty-track about-lab-track">
+            <article class="faculty-card"><div class="faculty-card-photo"><img src="./team/suriani.jpg" alt="Vincenzo Suriani" width="468" height="700" loading="lazy" /></div><div class="faculty-card-body"><p class="faculty-card-role">Advisor</p><h3 class="faculty-card-name">Vincenzo Suriani</h3><p class="spqr-occ">Assistant Professor</p></div></article>
+            <article class="faculty-card"><div class="faculty-card-photo"><img src="./team/nardi.jpg" alt="Daniele Nardi" width="468" height="700" loading="lazy" /></div><div class="faculty-card-body"><p class="faculty-card-role">Advisor</p><h3 class="faculty-card-name">Daniele Nardi</h3><p class="spqr-occ">Full Professor</p></div></article>
+            <article class="faculty-card"><div class="faculty-card-photo"><img src="./team/iocchi.jpg" alt="Luca Iocchi" width="468" height="700" loading="lazy" /></div><div class="faculty-card-body"><p class="faculty-card-role">Advisor</p><h3 class="faculty-card-name">Luca Iocchi</h3><p class="spqr-occ">Full Professor</p></div></article>
+          </div>
+        </div>
+
+      <article class="highlight-feature">
+
+        <div class="highlight-body">
+          <div class="highlight-copy">
+            <span class="project-card-status is-on">RoboCup@Home 2027 Team Description Paper</span>
+            <h3 class="highlight-title">A semantic robotic stack for the home</h3>
+            <p class="highlight-meta">SPQR Team, DIAG, Sapienza University of Rome</p>
+            <p>The <a href="https://spqr.diag.uniroma1.it" target="_blank" rel="noopener"><strong>SPQR Team</strong></a> has competed at RoboCup since 1998. For RoboCup@Home 2027 it brings the semantic robotic stack of the RoCoCo Lab to two robots: the <strong>TIAGo</strong> mobile manipulator and the <strong>Booster T2</strong> humanoid.</p>
+            <p>The stack connects what the robot sees to what it can do. 3D scene graphs keep track of the objects in the home. Language models and classical planners turn a spoken request into a plan. The robot checks that the plan is feasible and safe before it acts.</p>
+          </div>
+
+          <aside class="highlight-facts" aria-label="Team facts">
+            <dl>
+              <div><dt>League</dt><dd>RoboCup@Home</dd></div>
+              <div><dt>Team</dt><dd>SPQR Team</dd></div>
+              <div><dt>Institution</dt><dd>DIAG, Sapienza University of Rome</dd></div>
+              <div><dt>Robots</dt><dd>PAL Robotics TIAGo, Booster Robotics T2</dd></div>
+            </dl>
+            <div class="highlight-links">
+              <a href="#tdp" aria-disabled="true">Team Description Paper (PDF, coming soon)</a>
+              <a href="https://spqr.diag.uniroma1.it" target="_blank" rel="noopener">SPQR Team ↗</a>
+              <a href="https://athome.robocup.org/" target="_blank" rel="noopener">RoboCup@Home ↗</a>
+            </div>
+          </aside>
+        </div>
+      </article>
+
+      <div class="spqr-robots" aria-label="Robots">
+        <div class="spqr-robots-row">
+          <figure class="spqr-robot">
+            <div class="spqr-robot-stage" data-model="./robots/tiago.glb" data-sprite="./robots/tiago-sprite.webp" tabindex="0" role="img" aria-label="3D model of the PAL Robotics TIAGo; drag or use the arrow keys to turn it"><img src="./robots/tiago-still.webp" alt="" width="300" height="420" /></div>
+            <figcaption><span class="spqr-robot-name">TIAGo</span><span class="spqr-robot-maker">PAL Robotics</span><span class="spqr-robot-kind">Mobile manipulator</span><span class="spqr-robot-role">Object recognition and manipulation with EMPOWER</span></figcaption>
+          </figure>
+          <figure class="spqr-robot">
+            <div class="spqr-robot-stage" data-model="./robots/t2.glb" data-sprite="./robots/t2-sprite.webp" tabindex="0" role="img" aria-label="3D model of the Booster Robotics T2; drag or use the arrow keys to turn it"><img src="./robots/t2-still.webp" alt="" width="300" height="420" /></div>
+            <figcaption><span class="spqr-robot-name">T2</span><span class="spqr-robot-maker">Booster Robotics</span><span class="spqr-robot-kind">Humanoid</span><span class="spqr-robot-role">Guest reception and safe indoor navigation</span></figcaption>
+          </figure>
+        </div>
+        <p class="spqr-robots-hint">Drag a robot to turn it</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Capabilities -->
+  <section id="capabilities" class="projects-band border-y border-stone-200 bg-panel py-12 lg:py-14">
+    <div class="mx-auto max-w-7xl px-4 lg:px-6">
+      <h2 class="section-title">Capabilities</h2>
+      <div class="section-rule"></div>
+      <p class="prose-lead -mt-2">What our robots do in the home tasks of RoboCup@Home.</p>
+
+      <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <article class="project-card is-active !min-h-0">
+          <picture class="spqr-cap-anim"><source media="(prefers-reduced-motion: reduce)" srcset="./capabilities/hri.png" /><img src="./capabilities/hri.gif" alt="The Booster T2 greets a guest and shows her to a chair" loading="lazy" /></picture>
+          <div class="project-card-top"><span class="project-card-status is-on">Booster T2</span></div>
+          <h3 class="project-card-title">Human-robot interaction</h3>
+          <p class="project-card-blurb">The robot greets a guest, asks for the name and shows the guest to a seat.</p>
+        </article>
+        <article class="project-card is-active !min-h-0">
+          <picture class="spqr-cap-anim"><source media="(prefers-reduced-motion: reduce)" srcset="./capabilities/manipulation.png" /><img src="./capabilities/manipulation.gif" alt="TIAGo finds a cup on a table, grasps it and lifts it" loading="lazy" /></picture>
+          <div class="project-card-top"><span class="project-card-status is-on">TIAGo</span></div>
+          <h3 class="project-card-title">Object recognition and manipulation</h3>
+          <p class="project-card-blurb">TIAGo runs <a href="https://lab-rococo-sapienza.github.io/empower/" target="_blank" rel="noopener" class="text-link hover:underline">EMPOWER</a>: language-model agents with different roles plan the task, recognize the objects it needs as they go, and carry it out on the real robot.</p>
+        </article>
+        <article class="project-card is-active !min-h-0">
+          <picture class="spqr-cap-anim"><source media="(prefers-reduced-motion: reduce)" srcset="./capabilities/navigation.png" /><img src="./capabilities/navigation.gif" alt="The Booster T2 walks around an amphora along a safe path" loading="lazy" /></picture>
+          <div class="project-card-top"><span class="project-card-status is-on">Booster T2</span></div>
+          <h3 class="project-card-title">Safe indoor navigation</h3>
+          <p class="project-card-blurb">Indoor navigation with obstacle avoidance. The navigation pipeline runs on the Booster T2 humanoid.</p>
+        </article>
+        <article class="project-card is-active !min-h-0" data-cap="voice">
+          <picture class="spqr-cap-anim"><source media="(prefers-reduced-motion: reduce)" srcset="./capabilities/voice.png" /><img src="./capabilities/voice.gif" alt="A woman speaks to the Booster T2; sound arcs reach its head and it nods and answers" loading="lazy" /></picture>
+          <h3 class="project-card-title">Clear voice detection</h3>
+          <p class="project-card-blurb">The robot detects when a person speaks to it and recognizes the words clearly. Speech recognition runs on board the robot.</p>
+        </article>
+        <article class="project-card is-active !min-h-0" data-cap="person">
+          <picture class="spqr-cap-anim"><source media="(prefers-reduced-motion: reduce)" srcset="./capabilities/person.png" /><img src="./capabilities/person.gif" alt="TIAGo scans the room, marks a seated woman and turns toward her" loading="lazy" /></picture>
+          <h3 class="project-card-title">Person detection</h3>
+          <p class="project-card-blurb">The robot detects the people in the room, so it can go to a guest and start the interaction.</p>
+        </article>
+        <article class="project-card is-active !min-h-0" data-cap="planning">
+          <picture class="spqr-cap-anim"><source media="(prefers-reduced-motion: reduce)" srcset="./capabilities/planning.png" /><img src="./capabilities/planning.gif" alt="TIAGo finds the chips bowl empty, relaxes the goal to any snack and brings the woman an apple" loading="lazy" /></picture>
+          <h3 class="project-card-title">Task planning</h3>
+          <p class="project-card-blurb">From <a href="#publications" class="text-link hover:underline">Context Matters</a>: a language model proposes the goal over a 3D scene graph and a classical planner checks that it is feasible. If an object is missing, the goal is relaxed, for example from chips to any snack, so the request is still served.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Architecture: adapted from the RoCoCo Loco-Manipulation Challenge 2026 TDP (tdp-1.pdf), Fig. 2 and Sec. II -->
+  <section id="architecture" class="projects-band bg-white py-12 lg:py-14">
+    <div class="mx-auto max-w-7xl px-4 lg:px-6">
+      <h2 class="section-title">Architecture</h2>
+      <div class="section-rule"></div>
+      <p class="prose-lead -mt-2">An AI agent controls the robot. It writes the plans and the code that drive the robot. This extends the Code as Policies approach: the language model does not only choose goals, it also decides how the body moves in 3D.</p>
+      <figure class="spqr-arch-diagram mt-8">
+        <picture><source media="(prefers-reduced-motion: reduce)" srcset="./architecture/diagram.png" /><img src="./architecture/diagram.gif" width="1040" height="700" alt="Architecture: a person talks to the robot through speech recognition and speech synthesis; the request goes to a task planner that relaxes the goal over a 3D scene graph built by EMPOWER grounding; the plan goes to a multi-role VLM agent, whose spatial trajectory the embodiment compiler turns into collision-free motion through the low-level controllers of TIAGo and the Booster T2; feedback flows back to the VLM agent" loading="lazy" /></picture>
+        <figcaption>Control architecture. The motion layers are adapted from the RoCoCo Loco-Manipulation Challenge 2026 TDP; grounding and the multi-role agent come from EMPOWER, goal relaxation from Context Matters (see <a href="#publications" class="text-link hover:underline">Publications</a>). The VLM (vision-language model) is called only when the robot diverges from the plan or at the end of a plan.</figcaption>
+      </figure>
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <article class="project-card is-active !min-h-0"><h3 class="project-card-title">Human-robot interaction</h3><p class="project-card-blurb">Speech recognition runs on board the robot, and the robot answers with speech synthesis. A spoken request becomes the task for the planner.</p></article>
+        <article class="project-card is-active !min-h-0"><h3 class="project-card-title">Perception and grounding</h3><p class="project-card-blurb">From EMPOWER: open-vocabulary labels from the camera image are grounded onto the depth point clouds. This gives the objects of the 3D scene graph and reference points for actions.</p></article>
+        <article class="project-card is-active !min-h-0"><h3 class="project-card-title">Task planning with goal relaxation</h3><p class="project-card-blurb">From Context Matters: an LLM proposes a goal over the 3D scene graph and a classical planner (PDDL) checks that it is feasible. If it is not, the goal is relaxed, for example from chips to any snack, until a plan exists.</p></article>
+        <article class="project-card is-active !min-h-0"><h3 class="project-card-title">VLM agent</h3><p class="project-card-blurb">A multi-role VLM agent (EMPOWER) gets the plan, the current images and a description of the body. It writes the motion as a spatial trajectory, with the tolerances within which deviations are acceptable.</p></article>
+        <article class="project-card is-active !min-h-0"><h3 class="project-card-title">Embodiment compiler</h3><p class="project-card-blurb">A model-based layer, built on cuRobo, turns the spatial trajectory into collision-free motion for the specific robot.</p></article>
+        <article class="project-card is-active !min-h-0"><h3 class="project-card-title">Autonomy and monitoring</h3><p class="project-card-blurb">After the task prompt, no human input is needed. A graphical interface streams the camera and shows the short-term motion and the long-term plan. The operator can stop the robot at any time.</p></article>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Publications and videos -->
+  <section id="publications" class="projects-band border-y border-stone-200 bg-panel py-12 lg:py-14">
+    <div class="mx-auto max-w-7xl px-4 lg:px-6">
+      <h2 class="section-title">Publications and videos</h2>
+      <div class="section-rule"></div>
+      <p class="prose-lead -mt-2">The research behind the stack, with code and videos.</p>
+
+      <div class="mt-8 grid gap-6">
+<article class="grid overflow-hidden rounded-sm border border-stone-200 border-t-4 border-t-sapienza bg-white lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+          <div class="work-video-frame">
+            <video class="work-video" controls playsinline preload="none"
+                   poster="./images/works/empower-poster.jpg" aria-label="Video: EMPOWER: Embodied Multi-role Open-vocabulary Planning with Online Grounding and Execution">
+              <source src="https://lab-rococo-sapienza.github.io/empower/assets/videos/output_video.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="flex flex-col gap-2 p-5 lg:p-6">
+            <span class="project-card-status is-on self-start">IROS 2024</span>
+            <h3 class="text-lg font-bold leading-snug text-ink lg:text-xl">EMPOWER: Embodied Multi-role Open-vocabulary Planning with Online Grounding and Execution</h3>
+            <p class="text-sm text-stone-500">Argenziano, Brienza, Suriani, Nardi, Bloisi</p>
+            <p class="text-[0.95rem] leading-relaxed text-stone-700">LLM agents with different roles plan a task, recognize the objects it needs as they go, and carry it out on a real mobile manipulator.</p>
+            
+      <div class="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-2 text-sm font-semibold">
+        <a href="https://lab-rococo-sapienza.github.io/empower/" target="_blank" rel="noopener" class="text-link hover:underline">Open page →</a>
+        <a href="https://arxiv.org/abs/2408.17379" target="_blank" rel="noopener" class="text-link hover:underline">arXiv</a>
+        <a href="https://github.com/Lab-RoCoCo-Sapienza/empower" target="_blank" rel="noopener" class="text-link hover:underline">Code</a>
+      </div>
+      
+          </div>
+        </article>
+<article class="grid overflow-hidden rounded-sm border border-stone-200 border-t-4 border-t-sapienza bg-white lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+          <div class="work-video-frame">
+            <video class="work-video" controls playsinline preload="none"
+                   poster="./images/_opt/works/r2f.jpg" aria-label="Video: R2F: Repurposing Ray Frontiers for LLM-free Object Navigation">
+              <source src="https://lab-rococo-sapienza.github.io/r2f/assets/video.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="flex flex-col gap-2 p-5 lg:p-6">
+            <span class="project-card-status is-on self-start">arXiv preprint 2026</span>
+            <h3 class="text-lg font-bold leading-snug text-ink lg:text-xl">R2F: Repurposing Ray Frontiers for LLM-free Object Navigation</h3>
+            <p class="text-sm text-stone-500">Argenziano, Marcelo, Brienza, Drid, Musumeci, Nardi, Bloisi, Suriani</p>
+            <p class="text-[0.95rem] leading-relaxed text-stone-700">Finding objects by name in unseen environments without an LLM. Ray frontiers guide the exploration, which runs up to 6× faster than VLM-based methods.</p>
+            
+      <div class="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-2 text-sm font-semibold">
+        <a href="https://lab-rococo-sapienza.github.io/r2f/" target="_blank" rel="noopener" class="text-link hover:underline">Open page →</a>
+        <a href="https://arxiv.org/abs/2603.08475" target="_blank" rel="noopener" class="text-link hover:underline">arXiv</a>
+        <a href="https://github.com/Lab-RoCoCo-Sapienza/r2f" target="_blank" rel="noopener" class="text-link hover:underline">Code</a>
+      </div>
+      
+          </div>
+        </article>
+<article class="grid overflow-hidden rounded-sm border border-stone-200 border-t-4 border-t-sapienza bg-white lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+          <div class="work-video-frame">
+            <video class="work-video" controls playsinline preload="none"
+                   poster="./images/works/context-matters.jpg" aria-label="Video: Context Matters! Relaxing Goals with LLMs for Feasible 3D Scene Planning">
+              <source src="https://lab-rococo-sapienza.github.io/context-matters/assets/video.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="flex flex-col gap-2 p-5 lg:p-6">
+            <span class="project-card-status is-on self-start">ICRA 2026</span>
+            <h3 class="text-lg font-bold leading-snug text-ink lg:text-xl">Context Matters! Relaxing Goals with LLMs for Feasible 3D Scene Planning</h3>
+            <p class="text-sm text-stone-500">Musumeci, Brienza, Argenziano, Drid, Suriani, Nardi, Bloisi</p>
+            <p class="text-[0.95rem] leading-relaxed text-stone-700">When a task can't be done as asked, an LLM proposes a feasible alternative goal. The planning itself uses classical PDDL over 3D scene graphs.</p>
+            
+      <div class="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-2 text-sm font-semibold">
+        <a href="https://lab-rococo-sapienza.github.io/context-matters/" target="_blank" rel="noopener" class="text-link hover:underline">Open page →</a>
+        <a href="https://arxiv.org/abs/2506.15828" target="_blank" rel="noopener" class="text-link hover:underline">arXiv</a>
+        <a href="https://github.com/Lab-RoCoCo-Sapienza/context-matters" target="_blank" rel="noopener" class="text-link hover:underline">Code</a>
+      </div>
+      
+          </div>
+        </article>
+      </div>
+
+      <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+<article class="project-card is-active !min-h-0">
+          <div class="project-card-top"><span class="project-card-status is-on">WACV 2026 Workshop</span></div>
+          <h3 class="project-card-title">LOST-3DSG: Lightweight Open-Vocabulary 3D Scene Graphs with Semantic Tracking in Dynamic Environments</h3>
+          <p class="project-card-blurb">Open-vocabulary 3D scene graphs that track objects as they move, without relying on large foundation models.</p>
+          
+      <div class="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-2 text-sm font-semibold">
+        <a href="https://lab-rococo-sapienza.github.io/lost-3dsg/" target="_blank" rel="noopener" class="text-link hover:underline">Open page →</a>
+        <a href="https://arxiv.org/abs/2601.02905" target="_blank" rel="noopener" class="text-link hover:underline">arXiv</a>
+        <a href="https://github.com/Lab-RoCoCo-Sapienza/lost-3dsg" target="_blank" rel="noopener" class="text-link hover:underline">Code</a>
+      </div>
+      
+        </article>
+        <article class="project-card is-active !min-h-0">
+          <div class="project-card-top"><span class="project-card-status is-on">AIRO 2026</span></div>
+          <h3 class="project-card-title">iAm.md: Robot Skill Self-Assessment through Agentic Introspection for Unknown Open-Vocabulary Domains</h3>
+          <p class="project-card-blurb">Guarino, Musumeci, Suriani, Nardi. The robot inspects its own platform, writes down which skills it has, and aligns that description with an ontology for task planning.</p>
+        </article>
+        <article class="project-card is-active !min-h-0">
+          <div class="project-card-top"><span class="project-card-status is-on">Journal article</span></div>
+          <h3 class="project-card-title">Modelling Self-Awareness</h3>
+          <p class="project-card-blurb">Vincenzo Suriani. Journal, full reference and links will be added.</p>
+        </article>
+      </div>
+
+      <h3 class="spqr-subtitle">Videos in preparation</h3>
+      <div class="mt-4 grid gap-4 sm:grid-cols-2">
+        <article class="project-card is-active !min-h-0">
+          <div class="project-card-top"><span class="project-card-status">Booster T2</span></div>
+          <h3 class="project-card-title">Guest reception</h3>
+          <p class="project-card-blurb">The T2 welcomes a guest, asks for the name and shows a seat.</p>
+        </article>
+        <article class="project-card is-active !min-h-0">
+          <div class="project-card-top"><span class="project-card-status">Booster T2</span></div>
+          <h3 class="project-card-title">Humanoid manipulation</h3>
+          <p class="project-card-blurb">Manipulation with the humanoid platform.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+
+  <!-- Contact + map footer -->
+  <footer id="contact" class="site-footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-grid">
+        <div class="site-footer-copy">
+          <p class="site-footer-label">Location</p>
+          <h2 class="site-footer-title">Contact</h2>
+          <address class="site-footer-address">
+            <strong>RoCoCo Lab</strong>
+            <span>Cognitive Cooperating Robots</span>
+            <span>Department of Computer, Control, and Management Engineering &#34;Antonio Ruberti&#34;</span>
+            <span>Sapienza University of Rome</span>
+            <span>Via Ariosto 25, 00185 Rome, Italy</span>
+            <span class="site-footer-person">
+              <span>Contact persons:</span> Prof. Daniele Nardi, Prof. Luca Iocchi, Prof. Giorgio Grisetti
+            </span>
+            <a href="mailto:nardi@diag.uniroma1.it">nardi@diag.uniroma1.it</a>
+            <a href="mailto:iocchi@diag.uniroma1.it">iocchi@diag.uniroma1.it</a>
+            <a href="mailto:grisetti@diag.uniroma1.it">grisetti@diag.uniroma1.it</a>
+            <span>Tel. +39 06 77274 157</span>
+          </address>
+          <div class="site-footer-actions">
+            <a href="https://maps.google.com/?q=DIAG+Sapienza+Via+Ariosto+25+Roma" target="_blank" rel="noopener" class="site-footer-btn">Open in Google Maps</a>
+          </div>
+        </div>
+
+        <div class="site-footer-map">
+          <iframe
+            title="DIAG, Via Ariosto 25"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=12.4988%2C41.8875%2C12.5092%2C41.8939&amp;layer=mapnik&amp;marker=41.8907%2C12.5040"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+          <a href="https://www.openstreetmap.org/?mlat=41.8907&amp;mlon=12.5040#map=17/41.8907/12.5040" target="_blank" rel="noopener" class="site-footer-map-caption">
+            DIAG, Via Ariosto 25, OpenStreetMap
+          </a>
+        </div>
+      </div>
+
+      <div class="site-footer-legal home-legal">
+        <span>© Sapienza Università di Roma</span>
+        <nav aria-label="Institutional links">
+          <a href="https://www.diag.uniroma1.it/" target="_blank" rel="noopener">DIAG</a>
+          <a href="https://www.uniroma1.it/" target="_blank" rel="noopener">Sapienza</a>
+          <a href="https://www.youtube.com/channel/UCRboLHM75uGB4TQH7s1APUg" target="_blank" rel="noopener">YouTube</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const header = document.getElementById("site-header");
+      const toggle = document.getElementById("site-nav-toggle");
+      const nav = document.getElementById("site-nav");
+      if (!header || !toggle || !nav) return;
+
+      function setOpen(open) {
+        header.classList.toggle("is-nav-open", open);
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      }
+
+      toggle.addEventListener("click", () => {
+        setOpen(!header.classList.contains("is-nav-open"));
+      });
+
+      nav.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => setOpen(false));
+      });
+
+      window.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") setOpen(false);
+      });
+
+      window.addEventListener("resize", () => {
+        if (window.matchMedia("(min-width: 1100px)").matches) setOpen(false);
+      });
+    })();
+  </script>
+
+  <script src="./static/js/scrollbar.js"></script>
+  <script>
+    (function () {
+      function bindCarousel(root, opts) {
+        if (!root) return;
+        const track = root.querySelector(opts.track);
+        const prev = root.querySelector(opts.prev);
+        const next = root.querySelector(opts.next);
+        const progress = root.querySelector(opts.progress);
+        if (!track) return;
+        const scrollbar =
+          progress && window.RococoScrollbar
+            ? RococoScrollbar.attach(progress.parentElement, track, { step: cardStep })
+            : null;
+
+        function cardStep() {
+          const card = track.querySelector(opts.card);
+          if (!card) return track.clientWidth * 0.8;
+          const styles = window.getComputedStyle(track);
+          const gap = parseFloat(styles.columnGap || styles.gap || "16") || 16;
+          return card.getBoundingClientRect().width + gap;
+        }
+
+        function updateChrome() {
+          const max = track.scrollWidth - track.clientWidth;
+          const atStart = track.scrollLeft <= 4;
+          const atEnd = track.scrollLeft >= max - 4;
+          if (prev) prev.disabled = atStart;
+          if (next) next.disabled = atEnd || max <= 0;
+          if (scrollbar) scrollbar.update();
+        }
+
+        if (prev) {
+          prev.addEventListener("click", () => {
+            track.scrollBy({ left: -cardStep(), behavior: "smooth" });
+          });
+        }
+        if (next) {
+          next.addEventListener("click", () => {
+            track.scrollBy({ left: cardStep(), behavior: "smooth" });
+          });
+        }
+
+        track.addEventListener("scroll", updateChrome, { passive: true });
+        window.addEventListener("resize", updateChrome);
+        updateChrome();
+      }
+
+      bindCarousel(document.querySelector("[data-about-carousel]"), {
+        track: "[data-about-track]",
+        prev: "[data-about-prev]",
+        next: "[data-about-next]",
+        progress: "[data-about-progress]",
+        card: ".about-card",
+      });
+
+      bindCarousel(document.querySelector("[data-projects-carousel]"), {
+        track: "[data-projects-track]",
+        prev: "[data-projects-prev]",
+        next: "[data-projects-next]",
+        progress: "[data-projects-progress]",
+        card: ".project-card",
+      });
+
+      bindCarousel(document.querySelector("[data-faculty-slideshow]"), {
+        track: "[data-faculty-track]",
+        prev: "[data-faculty-prev]",
+        next: "[data-faculty-next]",
+        progress: "[data-faculty-progress]",
+        card: ".faculty-card",
+      });
+
+      // Keyboard: ← / → drive the carousel that has focus, otherwise the one
+      // most centred in the viewport (the hero handles its own keys when visible).
+      (function bindCarouselKeys() {
+        const roots = Array.from(
+          document.querySelectorAll(
+            "[data-about-carousel], [data-projects-carousel], [data-faculty-slideshow], [data-pubs-carousel]"
+          )
+        );
+        if (!roots.length) return;
+        const hero = document.getElementById("top");
+
+        function onScreen(el) {
+          const r = el.getBoundingClientRect();
+          return r.bottom > 0 && r.top < window.innerHeight && r.height > 0;
+        }
+
+        function pickRoot(target) {
+          const focused = roots.find((root) => root.contains(target));
+          if (focused) return focused;
+          if (hero && onScreen(hero)) return null;
+          const mid = window.innerHeight / 2;
+          let best = null;
+          let bestDist = Infinity;
+          roots.forEach((root) => {
+            if (!onScreen(root)) return;
+            const r = root.getBoundingClientRect();
+            const dist = Math.abs(r.top + r.height / 2 - mid);
+            if (dist < bestDist) {
+              bestDist = dist;
+              best = root;
+            }
+          });
+          return best;
+        }
+
+        window.addEventListener("keydown", (event) => {
+          if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+          if (event.defaultPrevented) return;
+          if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+          const t = event.target;
+          if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+          const root = pickRoot(t);
+          if (!root) return;
+          // Hand the key to that carousel's scrollbar, which does the scrolling.
+          const bar = root.querySelector(".carousel-scrollbar");
+          if (!bar || bar.hidden) return;
+          event.preventDefault();
+          bar.dispatchEvent(new KeyboardEvent("keydown", { key: event.key, bubbles: false }));
+        });
+      })();
+
+      (function bindPublications() {
+        const root = document.querySelector("[data-pubs-carousel]");
+        if (!root) return;
+        const track = root.querySelector("[data-pubs-track]");
+        const prev = root.querySelector("[data-pubs-prev]");
+        const next = root.querySelector("[data-pubs-next]");
+        const progress = root.querySelector("[data-pubs-progress]");
+        const countEl = root.querySelector("[data-pubs-count]");
+        const emptyEl = root.querySelector("[data-pubs-empty]");
+        const dataEl = document.getElementById("pubs-data");
+        const authorBtns = Array.from(root.querySelectorAll("[data-pub-author]"));
+        const yearBtns = Array.from(root.querySelectorAll("[data-pub-year]"));
+        if (!track || !dataEl) return;
+
+        let pubs = [];
+        try {
+          pubs = JSON.parse(dataEl.textContent) || [];
+        } catch (e) {
+          pubs = [];
+        }
+        if (!pubs.length) return;
+
+        const BATCH = 24;
+        const paperLabel = track.dataset.paperLabel || "Paper";
+        let author = "";
+        let year = "";
+        let matches = [];
+        let rendered = 0;
+        let scrollbar = null;
+
+        function virtualMax() {
+          if (rendered >= matches.length) return Math.max(0, track.scrollWidth - track.clientWidth);
+          const gap = parseFloat(window.getComputedStyle(track).columnGap || "16") || 16;
+          return Math.max(0, matches.length * cardStep() - gap - track.clientWidth);
+        }
+
+        function ensureRenderedTo(left) {
+          const needed = Math.min(matches.length, Math.ceil((left + track.clientWidth * 2.5) / cardStep()));
+          while (rendered < needed && renderMore()) {}
+        }
+
+        function el(tag, cls, text) {
+          const node = document.createElement(tag);
+          if (cls) node.className = cls;
+          if (text) node.textContent = text;
+          return node;
+        }
+
+        function buildCard(pub) {
+          const card = el("article", "project-card pub-card is-active");
+          const top = el("div", "project-card-top");
+          top.appendChild(el("span", "project-card-status is-on", String(pub.y || "n.d.")));
+          // Always add the venue line (blank if unknown) so titles line up.
+          top.appendChild(el("span", "project-card-meta", pub.v || "\u00a0"));
+          card.appendChild(top);
+          card.appendChild(el("h3", "project-card-title pub-card-title", pub.t));
+          card.appendChild(el("p", "project-card-blurb", pub.a));
+          if (/^https?:\/\//i.test(pub.u || "")) {
+            const link = el("a", "project-card-link", paperLabel);
+            link.href = pub.u;
+            link.target = "_blank";
+            link.rel = "noopener";
+            card.appendChild(link);
+          }
+          return card;
+        }
+
+        function renderMore() {
+          if (rendered >= matches.length) return false;
+          const frag = document.createDocumentFragment();
+          const end = Math.min(rendered + BATCH, matches.length);
+          for (let i = rendered; i < end; i += 1) frag.appendChild(buildCard(matches[i]));
+          track.appendChild(frag);
+          rendered = end;
+          return true;
+        }
+
+        function fillIfNearEnd() {
+          // Keep at least ~1.5 viewports of cards ahead of the scroll position.
+          while (
+            rendered < matches.length &&
+            track.scrollWidth - track.scrollLeft - track.clientWidth < track.clientWidth * 1.5
+          ) {
+            if (!renderMore()) break;
+          }
+        }
+
+        function cardStep() {
+          const card = track.firstElementChild;
+          if (!card) return track.clientWidth * 0.8;
+          const styles = window.getComputedStyle(track);
+          const gap = parseFloat(styles.columnGap || styles.gap || "16") || 16;
+          return card.getBoundingClientRect().width + gap;
+        }
+
+        function updateChrome() {
+          const max = track.scrollWidth - track.clientWidth;
+          const atStart = track.scrollLeft <= 4;
+          const atEnd = track.scrollLeft >= max - 4;
+          if (prev) prev.disabled = atStart || max <= 0;
+          if (next) next.disabled = atEnd || max <= 0;
+          if (scrollbar) scrollbar.update();
+        }
+
+        function setChipGroup(buttons, value, attr) {
+          buttons.forEach((btn) => {
+            const active = (btn.getAttribute(attr) || "") === value;
+            btn.classList.toggle("is-active", active);
+            btn.setAttribute("aria-pressed", active ? "true" : "false");
+          });
+        }
+
+        function applyFilters() {
+          matches = pubs.filter((pub) => {
+            const matchAuthor = !author || (pub.k || []).includes(author);
+            const matchYear = !year || String(pub.y || "") === year;
+            return matchAuthor && matchYear;
+          });
+          track.replaceChildren();
+          rendered = 0;
+          track.scrollTo({ left: 0 });
+          renderMore();
+          fillIfNearEnd();
+          if (countEl) countEl.textContent = `${matches.length} shown`;
+          if (emptyEl) emptyEl.hidden = matches.length > 0;
+          updateChrome();
+        }
+
+        authorBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            author = btn.getAttribute("data-pub-author") || "";
+            setChipGroup(authorBtns, author, "data-pub-author");
+            applyFilters();
+          });
+        });
+
+        if (progress && window.RococoScrollbar) {
+          scrollbar = RococoScrollbar.attach(progress.parentElement, track, {
+            step: cardStep,
+            virtualMax: virtualMax,
+            ensureRenderedTo: ensureRenderedTo,
+            renderAll: () => {
+              while (renderMore()) {}
+            },
+          });
+        }
+
+        yearBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            year = btn.getAttribute("data-pub-year") || "";
+            setChipGroup(yearBtns, year, "data-pub-year");
+            applyFilters();
+          });
+        });
+
+        if (prev) {
+          prev.addEventListener("click", () => {
+            track.scrollBy({ left: -cardStep(), behavior: "smooth" });
+          });
+        }
+        if (next) {
+          next.addEventListener("click", () => {
+            track.scrollBy({ left: cardStep(), behavior: "smooth" });
+          });
+        }
+
+        track.addEventListener(
+          "scroll",
+          () => {
+            fillIfNearEnd();
+            updateChrome();
+          },
+          { passive: true }
+        );
+        window.addEventListener("resize", () => {
+          fillIfNearEnd();
+          updateChrome();
+        });
+        applyFilters();
+      })();
+    })();
+  </script>
+
+  <script>
+    (function () {
+      const root = document.getElementById("hero-slideshow");
+      const typeEl = document.getElementById("typewriter");
+      const ghostEl = document.getElementById("hero-title-ghost");
+      const descEl = document.getElementById("hero-slide-desc");
+      if (!root || !typeEl) return;
+      const slides = Array.from(root.querySelectorAll(".hero-slide"));
+      if (!slides.length) return;
+
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const typeMs = 52;
+      const deleteMs = 28;
+      const holdMs = 3200;
+      let index = slides.findIndex((s) => s.classList.contains("is-active"));
+      if (index < 0) index = 0;
+      let typingToken = 0;
+
+      function captionFor(slide) {
+        return slide.dataset.caption || "";
+      }
+
+      function descFor(slide) {
+        return slide.dataset.desc || "";
+      }
+
+      function setDesc(text) {
+        if (descEl) descEl.textContent = text;
+      }
+
+      function wait(ms) {
+        return new Promise((resolve) => window.setTimeout(resolve, ms));
+      }
+
+      function setTyped(text) {
+        typeEl.textContent = text;
+        typeEl.classList.toggle("is-empty", text.length === 0);
+      }
+
+      async function typePhrase(phrase, token) {
+        if (ghostEl) ghostEl.textContent = phrase;
+        if (reduceMotion) {
+          setTyped(phrase);
+          return;
+        }
+        setTyped("");
+        for (let i = 1; i <= phrase.length; i += 1) {
+          if (token !== typingToken) return;
+          setTyped(phrase.slice(0, i));
+          await wait(typeMs);
+        }
+      }
+
+      async function deleteTyped(token) {
+        if (reduceMotion) {
+          setTyped("");
+          return;
+        }
+        let text = typeEl.textContent || "";
+        while (text.length > 0) {
+          if (token !== typingToken) return;
+          text = text.slice(0, -1);
+          setTyped(text);
+          await wait(deleteMs);
+        }
+      }
+
+      async function showSlide(next) {
+        slides[index].classList.remove("is-active");
+        index = ((next % slides.length) + slides.length) % slides.length;
+        slides[index].classList.add("is-active");
+        const phrase = captionFor(slides[index]);
+        setDesc(descFor(slides[index]));
+        const token = ++typingToken;
+        await deleteTyped(token);
+        if (token !== typingToken) return;
+        await typePhrase(phrase, token);
+      }
+
+      // First slide: type immediately
+      (async function boot() {
+        setDesc(descFor(slides[index]));
+        const token = ++typingToken;
+        await typePhrase(captionFor(slides[index]), token);
+      })();
+
+      if (slides.length < 2) return;
+
+      const prevBtn = document.querySelector("[data-hero-prev]");
+      const nextBtn = document.querySelector("[data-hero-next]");
+      let timer = null;
+      const cycleMs = holdMs + 1800;
+
+      function go(delta) {
+        showSlide(index + delta);
+        restartTimer();
+      }
+
+      function restartTimer() {
+        if (reduceMotion) return;
+        if (timer) window.clearInterval(timer);
+        timer = window.setInterval(() => {
+          showSlide(index + 1);
+        }, cycleMs);
+      }
+
+      if (prevBtn) prevBtn.addEventListener("click", () => go(-1));
+      if (nextBtn) nextBtn.addEventListener("click", () => go(1));
+
+      restartTimer();
+    })();
+  </script>
+
+  <script src="./i18n-it.js"></script>
+  <script>
+    (() => {
+      // ponytail: whole-innerHTML lookup; a text changed in English needs its key updated in build/i18n_it.py
+      const SEL = "#site-nav a, .spqr-brand .site-brand-sub, .spqr-title p, main h2, main h3, main p, main figcaption, main dt, main dd, main .project-card-status, main a.text-link, main .highlight-links a, main .spqr-robot-todo, .site-footer h2, .site-footer p, .site-footer a";
+      const en = new WeakMap();
+      const set = (lang) => {
+        for (const e of document.querySelectorAll(SEL)) {
+          if (e.closest(".spqr-lang")) continue;
+          if (!en.has(e)) en.set(e, e.innerHTML);
+          const k = en.get(e).replace(/\s+/g, " ").trim();
+          const it = e.dataset.it || (window.SPQR_IT && window.SPQR_IT[k]); // data-it: per-element Italian (e.g. feminine forms)
+          if (it !== undefined) e.innerHTML = lang === "it" ? it : en.get(e);
+        }
+        document.documentElement.lang = lang;
+        document.querySelectorAll("[data-pagelang]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.pagelang === lang));
+        try { localStorage.setItem("spqr-pagelang", lang); } catch (e) {}
+      };
+      document.querySelectorAll("[data-pagelang]").forEach((b) => b.addEventListener("click", () => set(b.dataset.pagelang)));
+      let saved = null;
+      try { saved = localStorage.getItem("spqr-pagelang"); } catch (e) {}
+      if (saved === "it") set("it");
+    })();
+  </script>
+  <script type="module" src="./robots/robots.js"></script>
+</body>
+</html>

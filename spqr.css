@@ -1,0 +1,184 @@
+/* Page-local rules for /spqr-athome/. The lab's tailwind.css is a purged build: new utility classes do nothing. */
+.spqr-logo-slot { display:flex; justify-content:center; padding:1.5rem 1rem 1.25rem; }
+.spqr-logo-frame { display:block; width:100%; max-width:560px; aspect-ratio:520/300; border:0; background:transparent; }
+.spqr-robot-img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; margin-bottom:.75rem; border-radius:2px; }
+.spqr-robot-todo { display:grid; place-items:center; background:#f3efee; color:#6b5f60; font-size:.9rem; }
+.spqr-subtitle { margin-top:2.5rem; font-family:var(--font-display); font-weight:700; font-size:1.15rem; color:#241c1d; }
+.highlight-links a[aria-disabled="true"] { opacity:.6; pointer-events:none; }
+.spqr-logo-video { display:block; width:100%; max-width:560px; aspect-ratio:520/300; height:auto; }
+/* Architecture diagrams (from tdp-1.pdf Fig. 2) */
+.spqr-arch { display:grid; gap:2rem; }
+@media (min-width:900px) { .spqr-arch { grid-template-columns:1fr 1fr; } }
+.spqr-diagram { margin:0; display:flex; flex-direction:column; align-items:stretch; }
+.spqr-box { border:1.5px solid #822433; background:#fff; padding:.6rem .8rem; text-align:center; border-radius:2px; }
+.spqr-box strong { display:block; color:#241c1d; font-size:.98rem; }
+.spqr-box span { display:block; color:#5c5152; font-size:.85rem; line-height:1.35; }
+.spqr-box.is-robot { background:#822433; } .spqr-box.is-robot strong, .spqr-box.is-robot span { color:#fff; }
+.spqr-link { display:flex; justify-content:space-around; gap:1rem; padding:.35rem 0; color:#822433; font-size:.8rem; }
+.spqr-split { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; }
+.spqr-split.spqr-link span { text-align:center; }
+.spqr-diagram figcaption { margin-top:.75rem; font-size:.82rem; color:#6b5f60; }
+.spqr-logo-slot img { display:block; width:100%; max-width:560px; height:auto; }
+/* Robot miniatures under the intro */
+/* Robots (2026-12-04): rotating 3D models side by side, centred; live WebGL or a 72-view sprite (robots/robots.js) */
+.spqr-robots { margin:3rem auto 0; text-align:center; }
+.spqr-robots-row { display:flex; justify-content:center; align-items:flex-start; gap:clamp(1rem, 6vw, 5rem); flex-wrap:wrap; }
+.spqr-robot { margin:0; width:min(320px, 44vw); }
+.spqr-robot-stage { position:relative; width:100%; aspect-ratio:300/420; cursor:grab; touch-action:pan-y; border-radius:50% 50% 4px 4px / 28% 28% 4px 4px;
+  background:radial-gradient(ellipse 60% 14% at 50% 92%, #e4d8c4 0%, transparent 100%), radial-gradient(ellipse 80% 70% at 50% 40%, #faf6ef 0%, #f1ebe2 100%); }
+.spqr-robot-stage:active { cursor:grabbing; }
+.spqr-robot-stage:focus-visible { outline:2px solid #b8913f; outline-offset:4px; }
+.spqr-robot-stage img, .spqr-robot-stage canvas, .spqr-robot-sprite { display:block; width:100% !important; height:100% !important; }
+.spqr-robot-sprite { background-size:1200% 600%; background-repeat:no-repeat; }
+.spqr-robot figcaption { display:flex; flex-direction:column; align-items:center; margin-top:1rem; }
+.spqr-robot-name { font-family:"Cinzel", serif; font-weight:700; font-size:clamp(1.6rem, 4vw, 2.4rem); letter-spacing:.12em; padding-left:.12em; line-height:1.1;
+  color:#8a6a2c; background:linear-gradient(180deg, #b8913f 0%, #8a6a2c 55%, #6e5322 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+.spqr-robot-maker { font-family:"Cinzel", serif; font-size:.78rem; letter-spacing:.3em; padding-left:.3em; text-transform:uppercase; color:#822433; margin-top:.3rem; }
+.spqr-robot-kind { display:flex; align-items:center; gap:.6rem; margin-top:.7rem; font-size:.95rem; font-style:italic; color:#4b4142; }
+.spqr-robot-kind::before, .spqr-robot-kind::after { content:""; width:1.6rem; height:1px; background:#b8913f; }
+.spqr-robot-role { margin-top:.4rem; max-width:30ch; font-size:.9rem; line-height:1.45; color:#6b5f60; }
+.spqr-robots-hint { margin:1.4rem 0 0; font-family:"Cinzel", serif; font-size:.72rem; letter-spacing:.25em; text-transform:uppercase; color:#9a8a6a; }
+html[data-theme="dark"] .spqr-robot-stage { background:radial-gradient(ellipse 60% 14% at 50% 92%, #3a2c26 0%, transparent 100%), radial-gradient(ellipse 80% 70% at 50% 40%, #2b2123 0%, #1d1618 100%); }
+html[data-theme="dark"] .spqr-robot-name { color:#d4b06a; background-image:linear-gradient(180deg, #f6e3a8 0%, #d9b465 45%, #a9802f 100%); }
+html[data-theme="dark"] .spqr-robot-maker { color:#e3a0ab; }
+html[data-theme="dark"] .spqr-robot-kind { color:#e7dfdc; }
+html[data-theme="dark"] main .spqr-robot-role, html[data-theme="dark"] main .spqr-robots-hint { color:#b3a7a4; }
+@media (max-width:640px) { .spqr-robots-row { flex-wrap:nowrap; gap:1rem; } .spqr-robot { width:calc(50% - .5rem); } .spqr-robot-maker { font-size:.58rem; letter-spacing:.14em; } .spqr-robot-kind { font-size:.82rem; } .spqr-robot-kind::before, .spqr-robot-kind::after { display:none; } .spqr-robot-role { font-size:.78rem; } }
+/* Scroll arrow under the banner video (owner 2026-12-04) */
+.spqr-scroll { display:flex; justify-content:center; padding:.35rem 0 .45rem; background:#1a1213; color:#d4b06a; border-top:1px solid #6e5a35; }
+.spqr-scroll svg { animation:spqr-bob 2.2s ease-in-out infinite; }
+.spqr-scroll:hover, .spqr-scroll:focus-visible { color:#f6e3a8; }
+html[data-theme="dark"] main a.spqr-scroll, .spqr-scroll { color:#d4b06a; }
+@keyframes spqr-bob { 0%, 100% { transform:translateY(-3px); } 50% { transform:translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { .spqr-scroll svg { animation:none; } }
+/* Capability GIFs and architecture icons (logo style, logo-rounds/r10-capabilities) */
+.spqr-cap-anim img { display:block; width:100%; aspect-ratio:4/3; border-radius:6px; margin-bottom:.75rem; }
+.spqr-box { display:grid; grid-template-columns:auto 1fr; column-gap:.75rem; align-items:center; text-align:left; }
+.spqr-box .spqr-icon { grid-row:span 2; }
+.spqr-box .spqr-icon img { display:block; width:64px; height:64px; border-radius:6px; }
+.spqr-box strong, .spqr-box span { grid-column:2; }
+/* Logo outside the intro card, centred and wider (owner, 2026-12-02) */
+.spqr-logo-wide { padding:.5rem 0 2rem; }
+.spqr-logo-wide img { max-width:880px; margin:0 auto; }
+/* Architecture as one illustrated diagram (logo-rounds/r11-architecture) */
+.spqr-arch-diagram { margin-left:0; margin-right:0; }
+.spqr-arch-diagram img { display:block; width:100%; max-width:1040px; height:auto; margin:0 auto; border-radius:8px; }
+.spqr-arch-diagram figcaption { margin-top:.75rem; font-size:.82rem; color:#6b5f60; text-align:center; }
+
+/* Team above the intro article, LabRoCoCo People cards, no frame, rows centred (2026-12-03) */
+.spqr-team-block { margin-bottom: 2.5rem; text-align: center; }
+.spqr-team-block .faculty-track.about-lab-track { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+.spqr-team-block .faculty-track.about-lab-track > .faculty-card { flex: 0 1 21rem; min-height: 0; flex-direction: row; text-align: left; }
+.spqr-team-block .faculty-card-photo { width: 7rem; min-height: 8.75rem; aspect-ratio: 4 / 5; align-self: stretch; }
+.spqr-team-block .faculty-card-photo img { object-position: 50% 8%; }
+.spqr-team-block .faculty-card-body { justify-content: center; }
+.spqr-team-block > .section-title { margin-bottom: 1rem; }
+
+/* Logo as a full-width banner under the site header, like the hero of spqr.diag.uniroma1.it (2026-12-03) */
+.spqr-banner { background:#1a1213; }
+.spqr-banner img { display:block; width:100%; height:auto; }
+/* r14 Domus video in the banner, with the bubble language switch at the bottom right (2026-12-03) */
+.spqr-banner { position:relative; }
+.spqr-banner video { display:block; width:100%; height:auto; }
+
+/* Own nav bar (2026-12-03): brand, page sections, back to RoCoCo Lab; language and dark/light switch at the top right */
+.spqr-brand { display:flex; align-items:center; gap:.6rem; }
+.spqr-brand img { flex:none; }
+.spqr-nav-back { opacity:.85; }
+.site-header-end { gap:.6rem; }
+.spqr-lang { display:flex; border:1px solid #c9a45c; border-radius:999px; overflow:hidden; background:#1a1213; }
+.spqr-lang button { padding:.3rem .6rem; font:600 .72rem/1 var(--font-ui, sans-serif); letter-spacing:.08em; color:#e8d3a3; background:transparent; border:0; cursor:pointer; }
+.spqr-lang button[aria-pressed="true"] { background:#c9a45c; color:#1a1213; }
+.spqr-lang button:focus-visible, .spqr-theme:focus-visible { outline:2px solid #fff; outline-offset:-2px; }
+.spqr-theme { display:grid; place-items:center; width:2rem; height:2rem; border-radius:999px; border:1px solid #c9a45c; background:#1a1213; color:#e8d3a3; cursor:pointer; }
+.spqr-theme .spqr-ico-sun { display:none; }
+html[data-theme="dark"] .spqr-theme .spqr-ico-sun { display:block; }
+html[data-theme="dark"] .spqr-theme .spqr-ico-moon { display:none; }
+@media (max-width:640px) { .spqr-lang button { padding:.25rem .45rem; font-size:.65rem; } .site-brand-sub { display:none; } }
+
+/* Team name above the banner video (2026-12-03); engraved gold, winner v3 of the 2026-12-04 title workflow
+   (/home/xps/video-projects/spqr-athome-title/) */
+/* Title band, variant C: restrained gold engraving with a slow light sweep */
+.spqr-title { position:relative; background:#1a1213 radial-gradient(ellipse 70% 120% at 50% 0%, #2a1c1d 0%, #1a1213 70%); color:#e8d3a3; text-align:center; padding:1.9rem 1rem 1.9rem; border-bottom:1px solid #6e5a35; overflow:hidden; }
+/* fine double gold rule at the top, meander strip at the bottom */
+.spqr-title::before { content:""; position:absolute; left:0; right:0; top:.55rem; height:3px; border-top:1px solid #8a6f3e; border-bottom:1px solid #4e3f25; }
+.spqr-title::after { content:""; position:absolute; left:0; right:0; bottom:.4rem; height:14px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10' viewBox='0 0 20 10'%3E%3Cpath d='M0 9.5H5V2.5H12V7H8.5V5H10' fill='none' stroke='%237a6236' stroke-width='1'/%3E%3Cpath d='M12 9.5H20' stroke='%237a6236' stroke-width='1'/%3E%3C/svg%3E") repeat-x center / 28px 14px; }
+.spqr-title h1 { margin:0; font-family:"Cinzel", serif; font-weight:700; font-size:clamp(1.9rem, 5.5vw, 4.25rem); line-height:1.08; letter-spacing:.14em; display:flex; align-items:center; justify-content:center; gap:.45em; flex-wrap:wrap; }
+.spqr-title h1 > span { display:inline-block; padding-left:.14em; /* balance trailing letter-spacing */
+  color:#d4b06a; /* fallback without background-clip */
+  background-image:
+    linear-gradient(105deg, rgba(255,247,220,0) 42%, rgba(255,247,220,.9) 50%, rgba(255,247,220,0) 58%),
+    linear-gradient(180deg, #f6e3a8 0%, #d9b465 38%, #a9802f 62%, #e2c27a 100%);
+  background-size:300% 100%, 100% 100%; background-position:120% 0, 0 0; background-repeat:no-repeat;
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  /* engraving: dark cut above, light lip below */
+  filter:drop-shadow(0 -1px 0 #050203) drop-shadow(0 1px 0 #6b5329) drop-shadow(0 2px 3px #000);
+  animation:spqr-sweep 9s ease-in-out infinite; }
+.spqr-title h1 > span + span { animation-delay:.35s; }
+.spqr-title-at { } /* same tracking and glyph size as "Team"; Cinzel lowercase is already small caps */
+.spqr-title h1::before, .spqr-title h1::after { content:""; flex:0 1 6rem; height:3px; border-top:1px solid #a88a4c; border-bottom:1px solid #5e4b2b; }
+.spqr-title h1 ::selection, .spqr-title p::selection { -webkit-text-fill-color:#1a1213; background:#d4b06a; }
+.spqr-title-sub { display:flex; align-items:center; justify-content:center; gap:.7rem; margin-top:.55rem; }
+.spqr-title-sub svg { width:3.2rem; height:1.35rem; flex:none; color:#a88a4c; }
+.spqr-title-sub svg:last-child { transform:scaleX(-1); }
+.spqr-title p { margin:0; padding-left:.35em; font-family:"Cinzel", serif; font-weight:500; font-size:clamp(.75rem, 1.6vw, 1rem); letter-spacing:.35em; color:#b39a6a; text-transform:uppercase; }
+@keyframes spqr-sweep { 0%, 55% { background-position:120% 0, 0 0; } 85%, 100% { background-position:-20% 0, 0 0; } }
+@media (prefers-reduced-motion: reduce) { .spqr-title h1 > span { animation:none; } }
+@media (max-width:640px) {
+  .spqr-title h1::before, .spqr-title h1::after { display:none; }
+  .spqr-title h1 { gap:.1em .45em; }
+  .spqr-title-sub svg { width:2.2rem; height:1rem; }
+  .spqr-title p { letter-spacing:.22em; }
+}
+.spqr-brand { flex-direction:row; }
+
+/* Dark theme (2026-12-03): html[data-theme="dark"], set from the switch or the system setting.
+   ponytail: overrides the lab's fixed light colours one by one; a new light element on the page needs a line here. */
+html[data-theme="dark"] { color-scheme:dark; }
+html[data-theme="dark"] body,
+html[data-theme="dark"] .projects-band.bg-white { background:#141011; color:#e7dfdc; }
+html[data-theme="dark"] .projects-band { background:#1b1517; border-color:#3a2f31; }
+html[data-theme="dark"] .faculty-card,
+html[data-theme="dark"] .highlight-feature,
+html[data-theme="dark"] .project-card,
+html[data-theme="dark"] #publications article { background:#221a1c; border-color:#3a2f31; }
+html[data-theme="dark"] .faculty-card-photo,
+html[data-theme="dark"] .spqr-robot-todo,
+html[data-theme="dark"] .project-card-status:not(.is-on) { background:#2e2426; color:#c9bdb9; }
+html[data-theme="dark"] .section-title,
+html[data-theme="dark"] .faculty-card-name,
+html[data-theme="dark"] .highlight-title,
+html[data-theme="dark"] .project-card-title,
+html[data-theme="dark"] .spqr-subtitle,
+html[data-theme="dark"] main h3,
+html[data-theme="dark"] main strong,
+html[data-theme="dark"] main dd { color:#f2ebe8; }
+html[data-theme="dark"] main p,
+html[data-theme="dark"] main figcaption,
+html[data-theme="dark"] .project-card-blurb,
+html[data-theme="dark"] .text-stone-500,
+html[data-theme="dark"] .text-stone-700 { color:#c4b9b6; }
+html[data-theme="dark"] .faculty-card-role,
+html[data-theme="dark"] main dt { color:#e3a0ab; }
+html[data-theme="dark"] main h3.text-stone-500 { color:#a99d9a; }
+html[data-theme="dark"] main a,
+html[data-theme="dark"] .text-link { color:#8cc4ef; }
+html[data-theme="dark"] .spqr-title p { color:#b39a6a; }
+html[data-theme="dark"] .highlight-feature p:not(.highlight-meta) { color:#c4b9b6; }
+@media (max-width:640px) {
+  .spqr-brand .site-brand-name { font-size:1.05rem; }
+  .spqr-brand img { width:26px; height:26px; }
+  .site-header-end { gap:.35rem; }
+  .spqr-theme { width:1.75rem; height:1.75rem; }
+  .spqr-title h1::before, .spqr-title h1::after { display:none; }
+}
+/* Video language switch back on the video, bottom right (owner, 2026-12-03); the nav switch is the page language */
+.spqr-banner .spqr-vlang { position:absolute; right:.75rem; bottom:.75rem; }
+@media (max-width:640px) { .spqr-banner .spqr-vlang { right:.4rem; bottom:.4rem; } }
+/* Team cards (owner 2026-12-04): team role on top, occupation under the name; Brienza is the only Team Leader */
+.faculty-card .spqr-occ { margin:0; font-size:.85rem; color:#6b5f60; }
+.faculty-card.spqr-lead { border-color:#b8913f; box-shadow:0 0 0 1px #b8913f; }
+.faculty-card.spqr-lead .faculty-card-role { color:#8a6a2c; }
+html[data-theme="dark"] .faculty-card .spqr-occ { color:#b3a7a4; }
+html[data-theme="dark"] .faculty-card.spqr-lead .faculty-card-role { color:#d4b06a; }
