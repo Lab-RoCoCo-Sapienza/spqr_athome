@@ -1,18 +1,21 @@
 /* Page-local rules for /spqr-athome/. The lab's tailwind.css is a purged build: new utility classes do nothing. */
 :root {
-  --font-display: "Cinzel", Georgia, "Times New Roman", serif;
-  --font-ui: "Cinzel", Georgia, "Times New Roman", serif;
-  --font-mono: "Cinzel", Georgia, "Times New Roman", serif;
+  --font-cinzel: "Cinzel", Georgia, "Times New Roman", serif;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-ui: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 }
-html, body, button, input, select, textarea,
-.font-sans, .site-header, .site-nav, .site-footer,
-main, h1, h2, h3, h4, p, a, span, dt, dd, li, address, figcaption {
-  font-family: "Cinzel", Georgia, "Times New Roman", serif !important;
+html, body { font-family: var(--font-ui); font-size: 16px; }
+/* Cinzel up through the Team section; Source Serif 4 + Source Sans 3 everywhere after #team (owner, 2026-12-05) */
+#site-header, #site-header button, #site-header a, #site-header span,
+.spqr-title, .spqr-title h1, .spqr-title p, .spqr-title a, .spqr-title span,
+.spqr-banner button,
+#team, #team h2, #team h3, #team p {
+  font-family: var(--font-cinzel);
 }
-html, body { font-size: 16px; }
 ::selection { background: #822433; color: #fff; }
 main h1, main h2, main h3, .section-title, .highlight-title, .project-card-title, .site-footer-title { font-family: var(--font-display); text-wrap: balance; }
-main p, main figcaption, main dd, .project-card-blurb { text-wrap: pretty; line-height: 1.62; font-weight: 500; }
+main p, main figcaption, main dd, .project-card-blurb { text-wrap: pretty; }
 .highlight-copy p, .prose-lead { max-width: 66ch; }
 .project-card-status, .faculty-card-role { font-size: 0.75rem; line-height: 1.35; }
 .spqr-logo-slot { display:flex; justify-content:center; padding:1.5rem 1rem 1.25rem; }
@@ -49,7 +52,7 @@ main p, main figcaption, main dd, .project-card-blurb { text-wrap: pretty; line-
 .spqr-robot figcaption { display:flex; flex-direction:column; align-items:center; margin-top:1rem; }
 .spqr-robot-name { font-family:var(--font-display); font-weight:700; font-size:clamp(1.65rem, 3.8vw, 2.3rem); letter-spacing:.02em; line-height:1.12; color:#241c1d; }
 .spqr-robot-maker { font-family:var(--font-ui); font-weight:600; font-size:.75rem; letter-spacing:.14em; padding-left:.14em; text-transform:uppercase; color:#822433; margin-top:.3rem; }
-.spqr-robot-kind { display:flex; align-items:center; gap:.6rem; margin-top:.65rem; font-family:var(--font-display); font-size:.92rem; font-style:normal; font-weight:600; color:#4b4142; }
+.spqr-robot-kind { display:flex; align-items:center; gap:.6rem; margin-top:.65rem; font-family:var(--font-display); font-size:.98rem; font-style:italic; color:#4b4142; }
 .spqr-robot-kind::before, .spqr-robot-kind::after { content:""; width:1.6rem; height:1px; background:#b8913f; }
 .spqr-robot-role { margin-top:.4rem; max-width:30ch; font-size:.9375rem; line-height:1.45; color:#574c4d; }
 .spqr-robots-hint { margin:1.4rem 0 0; font-family:var(--font-ui); font-weight:600; font-size:.75rem; letter-spacing:.16em; text-transform:uppercase; color:#6b5f60; }
@@ -108,7 +111,7 @@ html[data-theme="dark"] main a.spqr-scroll, .spqr-scroll { color:#d4b06a; }
 .spqr-social a:hover, .spqr-social a:focus-visible { background:#d4b06a; border-color:#822433; color:#1a1213; transform:translateY(-1px); outline:none; }
 @media (max-width:1440px) { .spqr-social-lbl { display:none; } .spqr-social a { width:2.1rem; padding:0; } }
 .spqr-lang { display:flex; border:1px solid #c9a45c; border-radius:999px; overflow:hidden; background:#1a1213; }
-.spqr-lang button { padding:.32rem .62rem; font:600 .75rem/1 var(--font-ui); letter-spacing:.06em; color:#e8d3a3; background:transparent; border:0; cursor:pointer; }
+.spqr-lang button { padding:.32rem .62rem; font:600 .75rem/1 var(--font-cinzel); letter-spacing:.06em; color:#e8d3a3; background:transparent; border:0; cursor:pointer; }
 .spqr-lang button[aria-pressed="true"] { background:#c9a45c; color:#1a1213; }
 .spqr-lang button:focus-visible, .spqr-theme:focus-visible { outline:2px solid #fff; outline-offset:-2px; }
 .spqr-theme { display:grid; place-items:center; width:2rem; height:2rem; border-radius:999px; border:1px solid #c9a45c; background:#1a1213; color:#e8d3a3; cursor:pointer; }
