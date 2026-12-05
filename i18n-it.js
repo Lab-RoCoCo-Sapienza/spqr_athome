@@ -78,5 +78,8 @@ window.SPQR_IT = {
 "Semantic Mapping": "Mappatura semantica",
 "Robotics/Handling": "Robotica/Manipolazione",
 "Team Leader, Robotics/Handling": "Team Leader, Robotica/Manipolazione",
-"Researcher": "Ricercatore"
+"Researcher": "Ricercatore",
+"The robot inspects its own platform, writes down which skills it has, and aligns that description with semantic scene memory for task code generation.": "Il robot ispeziona la propria piattaforma, annota quali abilità possiede e allinea questa descrizione con la memoria semantica della scena per generare il codice del task.",
+"A hierarchical self-awareness model evaluates perception, situation comprehension and future state projection so the robot delegates unfeasible or unsafe steps to a human collaborator.": "Un modello gerarchico di autoconsapevolezza valuta percezione, comprensione della situazione e proiezione degli stati futuri, così il robot delega a un collaboratore umano i passi non fattibili o non sicuri.",
+"Paper": "Articolo"
 };
