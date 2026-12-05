@@ -12,6 +12,7 @@ window.SPQR_IT = {
 "Team Leader": "Team Leader",
 "Advisors": "Advisor",
 "Full Professor": "Professore Ordinario",
+"Associate Professor": "Professore Associato",
 "RoboCup@Home 2027 Team Description Paper": "Team Description Paper RoboCup@Home 2027",
 "A semantic robotic stack for the home": "Uno stack robotico semantico per la casa",
 "SPQR Team, DIAG, Sapienza University of Rome": "SPQR Team, DIAG, Sapienza Università di Roma",
