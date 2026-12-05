@@ -83,6 +83,8 @@ html[data-theme="dark"] main a.spqr-scroll, .spqr-scroll { color:#d4b06a; }
 /* Team above the intro article, LabRoCoCo People cards, no frame, rows centred (2026-12-03) */
 .spqr-team-block { margin-bottom: 2.5rem; text-align: center; }
 .spqr-team-block .faculty-track.about-lab-track { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+.spqr-team-block .faculty-track.about-lab-track.spqr-advisors-track { display: grid; grid-template-columns: minmax(0, 21rem); justify-content: center; gap: 1rem; }
+@media (min-width: 720px) { .spqr-team-block .faculty-track.about-lab-track.spqr-advisors-track { grid-template-columns: repeat(2, minmax(0, 21rem)); } }
 .spqr-team-block .faculty-track.about-lab-track > .faculty-card { flex: 0 1 21rem; min-height: 0; flex-direction: row; text-align: left; }
 .spqr-team-block .faculty-card-photo { width: 7rem; min-height: 8.75rem; aspect-ratio: 4 / 5; align-self: stretch; }
 .spqr-team-block .faculty-card-photo img { object-position: 50% 8%; }
